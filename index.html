@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELATRIX — RPG de mesa virtual em 3D</title>
+<meta name="description" content="BELATRIX: mesa de RPG virtual em 3D. O Mestre cria a mesa, chama até 10 jogadores e todos jogam juntos, com voz, dados e combate por turnos. No navegador ou no app Android.">
+<meta name="theme-color" content="#0e0c12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="BELATRIX — RPG de mesa virtual em 3D">
+<meta property="og:description" content="Mesa de RPG em 3D com voz, dados e combate por turnos. Jogue no navegador ou no app Android.">
+<style>
+  :root { --bg:#0e0c12; --panel:#17141d; --line:#2c2634; --text:#ede6d6; --muted:#a79f90; --gold:#e2b23a; --gold-hi:#fbe7a6; --gold-lo:#a9790c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(1200px 600px at 50% -10%, #2a2133 0%, var(--bg) 60%) fixed, var(--bg); color:var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--gold-hi); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; padding: 18px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font: 700 20px/1 Georgia, "Times New Roman", serif; letter-spacing:.12em; color:var(--gold-hi); text-decoration:none; }
+  .brand img { width:32px; height:32px; }
+  nav a { color: var(--muted); text-decoration:none; margin-left: 18px; font-size: 15px; }
+  nav a:hover, nav a:focus-visible { color: var(--gold-hi); }
+  .hero { text-align:center; padding: 64px 0 56px; }
+  .hero img { width: 112px; height:112px; filter: drop-shadow(0 0 28px rgb(212 160 23 / .55)); }
+  h1 { font: 700 clamp(44px, 9vw, 84px)/1 Georgia, "Times New Roman", serif; letter-spacing:.14em; margin: 22px 0 12px;
+       background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { font-size: clamp(18px, 2.6vw, 22px); color: var(--text); margin: 0 auto 8px; max-width: 640px; }
+  .sub { color: var(--muted); margin: 0 auto 32px; max-width: 620px; }
+  .ctas { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding: 14px 24px; border-radius: 12px; font-weight: 700; text-decoration:none; font-size: 17px; }
+  .btn.gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); color:#2a1c02; box-shadow: 0 6px 24px rgb(212 160 23 / .25); }
+  .btn.ghost { border:1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+  .ver { color: var(--muted); font-size: 14px; margin-top: 14px; min-height: 1.4em; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 30px/1.2 Georgia, "Times New Roman", serif; color: var(--gold-hi); margin: 0 0 22px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border:1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--text); }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  ol.steps { padding-left: 22px; margin: 0; }
+  ol.steps li { margin: 0 0 12px; }
+  ol.steps b { color: var(--text); }
+  .note { background: var(--panel); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 8px; color: var(--muted); margin-top: 18px; font-size: 15.5px; }
+  footer { color: var(--muted); font-size: 14px; padding: 28px 0 40px; border-top: 1px solid var(--line); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="">BELATRIX</a>
+    <nav aria-label="Seções"><a href="#recursos">Recursos</a><a href="#android">App Android</a><a href="#comecar">Como começar</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <img src="assets/logo.svg" alt="">
+      <h1>BELATRIX</h1>
+      <p class="tag">A sua mesa de RPG, em 3D, onde todos estiverem.</p>
+      <p class="sub">O Mestre cria a mesa, chama até 10 jogadores e todos jogam juntos no mesmo tabuleiro, com voz, dados e combate por turnos. No navegador ou no celular Android.</p>
+      <div class="ctas">
+        <a class="btn gold" href="https://github.com/MarcioSchuenk/belatrix/releases/latest/download/belatrix.apk">Baixar para Android</a>
+        <a class="btn ghost" href="https://belatrix-rpg.vercel.app">Jogar no navegador</a>
+      </div>
+      <p class="ver" id="ver"></p>
+    </div>
+
+    <section id="recursos" aria-labelledby="t-recursos">
+      <h2 id="t-recursos">O que dá para fazer</h2>
+      <div class="grid">
+        <div class="card"><h3>Tabuleiro em 3D</h3><p>Masmorras, cenários e miniaturas em 3D. Cada um move a sua; o Mestre monta o mapa com objetos prontos.</p></div>
+        <div class="card"><h3>Voz e câmera</h3><p>Converse com a mesa enquanto joga. O Mestre decide quando a câmera pode ser ligada e pode falar em particular com alguém.</p></div>
+        <div class="card"><h3>Dados justos</h3><p>Todas as rolagens são feitas no servidor e aparecem para todos com o dado 3D. Ninguém trapaceia.</p></div>
+        <div class="card"><h3>Combate por turnos</h3><p>Iniciativa, ataques, dano, condições e defesa calculados sozinhos. O Mestre só conduz a história.</p></div>
+        <div class="card"><h3>Fichas completas</h3><p>Atributos, raças, classes, árvore de habilidades, itens, moedas, lojas e trocas entre jogadores.</p></div>
+        <div class="card"><h3>Inimigos e bestiário</h3><p>O Mestre guarda os monstros e decide o que os jogadores veem da vida deles. Invocações e montarias também entram em campo.</p></div>
+        <div class="card"><h3>Campanha</h3><p>Missões, diário de cada jogador, roteiro secreto do Mestre, enciclopédia do mundo, agenda das sessões e resumo de cada sessão.</p></div>
+        <div class="card"><h3>Mesa presencial</h3><p>Todo mundo na mesma sala? Dá para jogar só com o aparelho do Mestre, mostrando o tabuleiro numa TV.</p></div>
+        <div class="card"><h3>Som e clima</h3><p>Músicas, efeitos e clima (chuva, neve, neblina, tempestade) tocando para todos ao mesmo tempo quando o Mestre manda.</p></div>
+      </div>
+    </section>
+
+    <section id="android" aria-labelledby="t-android">
+      <h2 id="t-android">Instalar o app Android</h2>
+      <ol class="steps">
+        <li>No celular, toque em <b>Baixar para Android</b> (no alto desta página).</li>
+        <li>Abra o arquivo <b>belatrix.apk</b> baixado. Se o Android avisar sobre <b>apps de fontes desconhecidas</b>, toque em <b>Configurações</b>, ligue <b>Permitir desta fonte</b> e volte.</li>
+        <li>Toque em <b>Instalar</b> e depois em <b>Abrir</b>.</li>
+        <li>Na primeira vez que entrar na voz, permita o <b>microfone</b> (e a <b>câmera</b>, se for usar).</li>
+      </ol>
+      <div class="note">O app se atualiza sozinho: quando sai uma versão nova, ele baixa e pede para você tocar em <b>Atualizar</b>. É obrigatório atualizar para continuar jogando, assim todos na mesa ficam sempre na mesma versão. Precisa de Android 10 ou mais novo.</div>
+    </section>
+
+    <section id="comecar" aria-labelledby="t-comecar">
+      <h2 id="t-comecar">Como começar</h2>
+      <ol class="steps">
+        <li><b>Crie sua conta</b> no app ou em <a href="https://belatrix-rpg.vercel.app">belatrix-rpg.vercel.app</a>.</li>
+        <li><b>Mestre:</b> crie uma mesa e mande o convite para os jogadores.</li>
+        <li><b>Jogadores:</b> abram o convite, montem a ficha e escolham a aparência da miniatura.</li>
+        <li>O Mestre abre a sessão e a aventura começa.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>BELATRIX — RPG de mesa virtual em 3D. Modelos 3D dos pacotes KayKit (licença CC0).</footer>
+</div>
+<script>
+  // Mostra a versão mais recente publicada (só informativo; a página funciona sem isso).
+  fetch("https://api.github.com/repos/MarcioSchuenk/belatrix/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.tag_name) return;
+      var a = (d.assets || []).find(function (x) { return x.name === "belatrix.apk"; });
+      var mb = a ? " · " + (a.size / 1048576).toFixed(1).replace(".", ",") + " MB" : "";
+      var dt = new Date(d.published_at).toLocaleDateString("pt-BR");
+      document.getElementById("ver").textContent = "Versão " + d.tag_name.replace(/^v/, "") + mb + " · " + dt;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
