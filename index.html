@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0e0c12">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <meta property="og:title" content="BELATRIX — RPG de mesa virtual em 3D">
+<meta property="og:image" content="https://marcioschuenk.github.io/belatrix/assets/hero.webp">
 <meta property="og:description" content="Mesa de RPG em 3D com voz, dados e combate por turnos. Jogue no navegador ou no app Android.">
 <style>
   :root { --bg:#0e0c12; --panel:#17141d; --line:#2c2634; --text:#ede6d6; --muted:#a79f90; --gold:#e2b23a; --gold-hi:#fbe7a6; --gold-lo:#a9790c; }
@@ -23,7 +24,7 @@
   nav a { color: var(--muted); text-decoration:none; margin-left: 18px; font-size: 15px; }
   nav a:hover, nav a:focus-visible { color: var(--gold-hi); }
   .hero { text-align:center; padding: 64px 0 56px; }
-  .hero img { width: 112px; height:112px; filter: drop-shadow(0 0 28px rgb(212 160 23 / .55)); }
+  .hero > img { width: 112px; height:112px; filter: drop-shadow(0 0 28px rgb(212 160 23 / .55)); }
   h1 { font: 700 clamp(44px, 9vw, 84px)/1 Georgia, "Times New Roman", serif; letter-spacing:.14em; margin: 22px 0 12px;
        background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .tag { font-size: clamp(18px, 2.6vw, 22px); color: var(--text); margin: 0 auto 8px; max-width: 640px; }
@@ -44,6 +45,48 @@
   ol.steps li { margin: 0 0 12px; }
   ol.steps b { color: var(--text); }
   .note { background: var(--panel); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 8px; color: var(--muted); margin-top: 18px; font-size: 15.5px; }
+  .hero { padding: 40px 0 28px; }
+  .hero-shot { position:relative; margin: 36px auto 0; max-width: 1040px; }
+  .hero-shot::before { content:""; position:absolute; inset:-30px; background: radial-gradient(closest-side, rgb(226 178 58 / .22), transparent); z-index:-1; }
+  .hero-shot img, .shot img, .feat img { display:block; width:100%; height:auto; }
+  .hero-shot img { border-radius: 16px; border:1px solid #4a3f2a; box-shadow: 0 24px 70px rgb(0 0 0 / .6); }
+  .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .18em; font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+  .lead { color: var(--muted); max-width: 680px; margin: -8px 0 26px; }
+  .why .card { position:relative; padding-top: 22px; }
+  .why .card::before { content:""; position:absolute; left:18px; top:0; width:38px; height:3px; background: var(--gold); border-radius:0 0 3px 3px; }
+  .gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .shot { margin:0; background: var(--panel); border:1px solid var(--line); border-radius: 14px; overflow:hidden; }
+  .shot button { all:unset; display:block; cursor: zoom-in; width:100%; position:relative; }
+  .shot button:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: -3px; }
+  .shot button::after { content:"Ampliar"; position:absolute; right:10px; top:10px; background: rgb(14 12 18 / .85); color: var(--gold-hi); font-size:13px; padding:3px 10px; border-radius: 99px; opacity:0; transition: opacity .15s; }
+  .shot button:hover::after, .shot button:focus-visible::after { opacity:1; }
+  .shot figcaption { padding: 12px 16px 14px; color: var(--muted); font-size: 15px; }
+  .shot figcaption b { display:block; color: var(--text); font-size: 16.5px; margin-bottom: 2px; }
+  .shot:not(.wide) img { aspect-ratio: 16/10; object-fit: cover; }
+  .shot { display:flex; flex-direction:column; }
+  .shot.wide { grid-column: 1 / -1; }
+  @media (max-width: 600px) { nav { display:none; } }
+  .feat { display:grid; gap: 26px; align-items:center; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .feat { grid-template-columns: 1.15fr 1fr; } .feat.rev .feat-img { order:2; } }
+  .feat-img { border-radius: 14px; overflow:hidden; border:1px solid var(--line); background: var(--panel); }
+  .feat h2 { margin-bottom: 12px; }
+  ul.ticks { list-style:none; padding:0; margin: 0 0 18px; }
+  ul.ticks li { padding-left: 26px; position:relative; margin: 0 0 10px; color: var(--muted); }
+  ul.ticks li b { color: var(--text); }
+  ul.ticks li::before { content:""; position:absolute; left:3px; top:.62em; width:9px; height:9px; background: var(--gold); transform: rotate(45deg); }
+  .phone { max-width: 260px; margin: 0 auto; border: 8px solid #2c2634; border-radius: 30px; overflow:hidden; background:#000; box-shadow: 0 18px 50px rgb(0 0 0 / .55); }
+  .phone img { display:block; width:100%; height:auto; }
+  .cta-final { text-align:center; }
+  .cta-final h2 { font-size: clamp(28px, 5vw, 40px); }
+  .cta-final p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; }
+  dialog { border:1px solid #4a3f2a; background: var(--panel); color: var(--text); padding: 0; border-radius: 14px; max-width: min(1200px, 96vw); width: 96vw; }
+  dialog::backdrop { background: rgb(5 4 8 / .88); }
+  dialog img { display:block; width:100%; height:auto; max-height: 78vh; object-fit: contain; background:#000; }
+  .dlg-bar { display:flex; align-items:center; gap:10px; padding: 10px 14px; }
+  .dlg-bar p { flex:1; margin:0; font-size:15px; color: var(--muted); }
+  .dlg-bar button { background: var(--bg); color: var(--text); border:1px solid var(--line); border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 15px; cursor:pointer; }
+  .dlg-bar button:hover { border-color: var(--gold); }
+  .dlg-bar button:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
   footer { color: var(--muted); font-size: 14px; padding: 28px 0 40px; border-top: 1px solid var(--line); text-align:center; }
 </style>
 </head>
@@ -51,34 +94,108 @@
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#"><img src="assets/logo.svg" alt="">BELATRIX</a>
-    <nav aria-label="Seções"><a href="#recursos">Recursos</a><a href="#android">App Android</a><a href="#comecar">Como começar</a></nav>
+    <nav aria-label="Seções"><a href="#recursos">Recursos</a><a href="#galeria">Imagens</a><a href="#android">App Android</a><a href="#comecar">Como começar</a></nav>
   </header>
 
   <main>
     <div class="hero">
-      <img src="assets/logo.svg" alt="">
+      <img src="assets/logo.svg" alt="" width="72" height="72" style="width:72px;height:72px">
       <h1>BELATRIX</h1>
       <p class="tag">A sua mesa de RPG, em 3D, onde todos estiverem.</p>
-      <p class="sub">O Mestre cria a mesa, chama até 10 jogadores e todos jogam juntos no mesmo tabuleiro, com voz, dados e combate por turnos. No navegador ou no celular Android.</p>
+      <p class="sub">Junte os amigos, monte o seu herói e role os dados de verdade. Sem montar mapa em papel, sem fazer conta: o BELATRIX cuida das regras para vocês cuidarem da história.</p>
       <div class="ctas">
         <a class="btn gold" href="https://github.com/MarcioSchuenk/belatrix/releases/latest/download/belatrix.apk">Baixar para Android</a>
         <a class="btn ghost" href="https://belatrix-rpg.vercel.app">Jogar no navegador</a>
       </div>
       <p class="ver" id="ver"></p>
+      <div class="hero-shot">
+        <img src="assets/hero.webp" width="1440" height="900" alt="Mesa do BELATRIX em uma masmorra em 3D: miniaturas de um cavaleiro e de uma maga, tocha, fogueira e um dado de vinte faces dourado rolando no tabuleiro, com o histórico da mesa ao lado.">
+      </div>
     </div>
 
-    <section id="recursos" aria-labelledby="t-recursos">
-      <h2 id="t-recursos">O que dá para fazer</h2>
+    <section id="recursos" class="why" aria-labelledby="t-recursos">
+      <p class="eyebrow">Por que jogar</p>
+      <h2 id="t-recursos">Tudo o que a sua mesa precisa, num lugar só</h2>
       <div class="grid">
-        <div class="card"><h3>Tabuleiro em 3D</h3><p>Masmorras, cenários e miniaturas em 3D. Cada um move a sua; o Mestre monta o mapa com objetos prontos.</p></div>
-        <div class="card"><h3>Voz e câmera</h3><p>Converse com a mesa enquanto joga. O Mestre decide quando a câmera pode ser ligada e pode falar em particular com alguém.</p></div>
-        <div class="card"><h3>Dados justos</h3><p>Todas as rolagens são feitas no servidor e aparecem para todos com o dado 3D. Ninguém trapaceia.</p></div>
-        <div class="card"><h3>Combate por turnos</h3><p>Iniciativa, ataques, dano, condições e defesa calculados sozinhos. O Mestre só conduz a história.</p></div>
-        <div class="card"><h3>Fichas completas</h3><p>Atributos, raças, classes, árvore de habilidades, itens, moedas, lojas e trocas entre jogadores.</p></div>
-        <div class="card"><h3>Inimigos e bestiário</h3><p>O Mestre guarda os monstros e decide o que os jogadores veem da vida deles. Invocações e montarias também entram em campo.</p></div>
-        <div class="card"><h3>Campanha</h3><p>Missões, diário de cada jogador, roteiro secreto do Mestre, enciclopédia do mundo, agenda das sessões e resumo de cada sessão.</p></div>
-        <div class="card"><h3>Mesa presencial</h3><p>Todo mundo na mesma sala? Dá para jogar só com o aparelho do Mestre, mostrando o tabuleiro numa TV.</p></div>
-        <div class="card"><h3>Som e clima</h3><p>Músicas, efeitos e clima (chuva, neve, neblina, tempestade) tocando para todos ao mesmo tempo quando o Mestre manda.</p></div>
+        <div class="card"><h3>Jogue com os amigos, de onde estiverem</h3><p>Até 10 jogadores no mesmo tabuleiro, com voz (e câmera, se o Mestre deixar). O Mestre ainda pode falar em particular com alguém.</p></div>
+        <div class="card"><h3>Dados que ninguém trapaceia</h3><p>Toda rolagem é sorteada no servidor e aparece para todos com o dado 3D rolando no tabuleiro.</p></div>
+        <div class="card"><h3>Combate que se resolve sozinho</h3><p>Iniciativa, turnos, ataque, dano, defesa e condições calculados na hora. Vocês só escolhem o que fazer.</p></div>
+        <div class="card"><h3>Seu herói do seu jeito</h3><p>Raça, classe, árvore de habilidades, armas e uma miniatura que você personaliza: acabamentos, asas, auréolas, brilhos e mais.</p></div>
+        <div class="card"><h3>Ferramentas de verdade para o Mestre</h3><p>Bestiário, lojas, missões, roteiro secreto, enciclopédia, sons e clima. E um assistente de IA que sugere ideias, sem escrever nada na mesa sem você mandar.</p></div>
+        <div class="card"><h3>Presencial também vale</h3><p>Todo mundo na mesma sala? Jogue só com o aparelho do Mestre e mostre o tabuleiro numa TV.</p></div>
+        <div class="card"><h3>No navegador ou no Android</h3><p>Entre pelo site em qualquer computador ou instale o app no celular. Sem cadastro complicado: é só criar a conta.</p></div>
+        <div class="card"><h3>Sua campanha fica guardada</h3><p>Missões, diário de cada jogador, resumo das sessões e backup da campanha inteira. A aventura continua de onde parou.</p></div>
+      </div>
+    </section>
+
+    <section id="galeria" aria-labelledby="t-galeria">
+      <p class="eyebrow">Veja por dentro</p>
+      <h2 id="t-galeria">Assim é uma mesa do BELATRIX</h2>
+      <p class="lead">Capturas reais do jogo. Toque em uma imagem para ampliar.</p>
+      <div class="gallery">
+        <figure class="shot wide"><button type="button" data-src="assets/tabuleiro-combate.webp" data-alt="Combate em andamento: ordem de iniciativa no canto do tabuleiro, miniaturas com barra de vida, a ficha da maga Lyra à esquerda e o histórico da mesa à direita." aria-label="Ampliar: Combate por turnos"><img src="assets/tabuleiro-combate.webp" width="1440" height="900" loading="lazy" alt="Combate em andamento: ordem de iniciativa no canto do tabuleiro, miniaturas com barra de vida, a ficha da maga Lyra à esquerda e o histórico da mesa à direita."></button>
+          <figcaption><b>Combate por turnos</b>Iniciativa, vez de cada um, vida de todos e o histórico do que aconteceu, tudo à vista.</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="assets/painel-mestre.webp" data-alt="Visão do Mestre: painel com a sessão de jogo e o pedido de rolagem, e o tabuleiro com um inimigo oculto dos jogadores." aria-label="Ampliar: O painel do Mestre"><img src="assets/painel-mestre.webp" width="1440" height="900" loading="lazy" alt="Visão do Mestre: painel com a sessão de jogo e o pedido de rolagem, e o tabuleiro com um inimigo oculto dos jogadores."></button>
+          <figcaption><b>O painel do Mestre</b>Abra a sessão, peça rolagens, esconda inimigos e conduza o combate.</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="assets/herois-acabamentos.webp" data-alt="Miniaturas de heróis com acabamentos diferentes: vidro, metal, ouro, lava, pedra e sombra." aria-label="Ampliar: Acabamentos para a sua miniatura"><img src="assets/herois-acabamentos.webp" width="1440" height="600" loading="lazy" alt="Miniaturas de heróis com acabamentos diferentes: vidro, metal, ouro, lava, pedra e sombra."></button>
+          <figcaption><b>Acabamentos</b>Vidro, metal, ouro, lava, sombra... a sua miniatura com a sua cara.</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="assets/herois-voo.webp" data-alt="Heróis em pedestais com luz: um cavaleiro com asas e auréola, um mago, uma criatura com asas de morcego e chifres, uma arqueira com asas de fada e um guerreiro com capuz de urso." aria-label="Ampliar: Asas, auréolas e voo"><img src="assets/herois-voo.webp" width="1440" height="640" loading="lazy" alt="Heróis em pedestais com luz: um cavaleiro com asas e auréola, um mago, uma criatura com asas de morcego e chifres, uma arqueira com asas de fada e um guerreiro com capuz de urso."></button>
+          <figcaption><b>Asas, auréolas e voo</b>Anjo, demônio ou fada: personagens que voam de verdade no tabuleiro.</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="assets/montarias.webp" data-alt="Animais em 3D: um cavalo, um lobo e um urso, além de um cavaleiro e uma arqueira montados em cavalos brancos." aria-label="Ampliar: Montarias e criaturas"><img src="assets/montarias.webp" width="1440" height="480" loading="lazy" alt="Animais em 3D: um cavalo, um lobo e um urso, além de um cavaleiro e uma arqueira montados em cavalos brancos."></button>
+          <figcaption><b>Montarias e invocações</b>Cavalgue, chame um lobo ou invoque criaturas para lutar ao seu lado.</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="assets/herois-extras.webp" data-alt="Doze miniaturas de heróis variados com armas brilhantes, estandarte e pequenas luzes flutuando." aria-label="Ampliar: Um herói para cada história"><img src="assets/herois-extras.webp" width="1440" height="600" loading="lazy" alt="Doze miniaturas de heróis variados com armas brilhantes, estandarte e pequenas luzes flutuando."></button>
+          <figcaption><b>Um herói para cada história</b>Armas encantadas, estandartes e luzes: detalhes que fazem cada personagem único.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="jogadores" aria-labelledby="t-jogadores">
+      <div class="feat">
+        <div class="feat-img"><img src="assets/herois-asas.webp" width="1440" height="560" loading="lazy" alt="Cinco miniaturas de heróis com asas de anjo, de morcego e de fada, e um mago de capuz sombrio."></div>
+        <div>
+          <p class="eyebrow">Para jogadores</p>
+          <h2 id="t-jogadores">Crie o herói que você sempre quis jogar</h2>
+          <ul class="ticks">
+            <li><b>Ficha completa e simples:</b> distribua os pontos nos atributos e escolha raça, classe e habilidades.</li>
+            <li><b>Rolagens com emoção:</b> o dado 3D cai na mesa na frente de todo mundo.</li>
+            <li><b>Inventário, moedas e lojas:</b> compre, venda e troque itens com os outros jogadores.</li>
+            <li><b>Diário pessoal</b> para anotar o que descobriu na aventura.</li>
+          </ul>
+          <a class="btn gold" href="https://belatrix-rpg.vercel.app">Criar meu herói</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mestres" aria-labelledby="t-mestres">
+      <div class="feat rev">
+        <div class="feat-img"><img src="assets/painel-mestre.webp" width="1440" height="900" loading="lazy" alt="Painel do Mestre ao lado do tabuleiro com combate em andamento."></div>
+        <div>
+          <p class="eyebrow">Para Mestres</p>
+          <h2 id="t-mestres">Menos trabalho, mais história</h2>
+          <ul class="ticks">
+            <li><b>Monte o mapa em minutos</b> com dezenas de objetos de cenário prontos.</li>
+            <li><b>Bestiário e inimigos:</b> escolha o que os jogadores veem da vida de cada monstro e mantenha os segredos escondidos.</li>
+            <li><b>O combate roda sozinho:</b> você só passa a vez.</li>
+            <li><b>Som e clima:</b> música, efeitos, chuva, neve e neblina para todos ao mesmo tempo.</li>
+            <li><b>Campanha organizada:</b> missões, enciclopédia do mundo, agenda e resumo das sessões.</li>
+          </ul>
+          <a class="btn ghost" href="https://belatrix-rpg.vercel.app">Criar minha mesa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="celular" aria-labelledby="t-celular">
+      <div class="feat">
+        <div><div class="phone"><img src="assets/celular.webp" width="390" height="844" loading="lazy" alt="O BELATRIX no celular: tabuleiro em 3D com miniaturas e menu de painéis na parte de baixo da tela."></div></div>
+        <div>
+          <p class="eyebrow">App Android</p>
+          <h2 id="t-celular">A mesa cabe no seu bolso</h2>
+          <ul class="ticks">
+            <li><b>Tela pensada para o toque:</b> painéis que sobem de baixo e menu fácil de alcançar.</li>
+            <li><b>Mesma mesa, mesmo jogo:</b> quem está no celular joga junto com quem está no computador.</li>
+            <li><b>Sempre atualizado:</b> o app avisa quando há versão nova.</li>
+          </ul>
+          <a class="btn gold" href="https://github.com/MarcioSchuenk/belatrix/releases/latest/download/belatrix.apk">Baixar o app</a>
+        </div>
       </div>
     </section>
 
@@ -103,10 +220,45 @@
         <li>O Mestre abre a sessão e a aventura começa.</li>
       </ol>
     </section>
+
+    <section class="cta-final" aria-labelledby="t-final">
+      <h2 id="t-final">A próxima aventura começa na sua mesa</h2>
+      <p>Chame os amigos, abra uma mesa e role o primeiro dado. É de graça para começar.</p>
+      <div class="ctas">
+        <a class="btn gold" href="https://github.com/MarcioSchuenk/belatrix/releases/latest/download/belatrix.apk">Baixar para Android</a>
+        <a class="btn ghost" href="https://belatrix-rpg.vercel.app">Jogar no navegador</a>
+      </div>
+    </section>
   </main>
+
+  <dialog id="zoom" aria-label="Imagem ampliada">
+    <img id="zoom-img" src="" alt="">
+    <div class="dlg-bar"><p id="zoom-cap"></p><button type="button" id="zoom-prev">Anterior</button><button type="button" id="zoom-next">Próxima</button><button type="button" id="zoom-close">Fechar</button></div>
+  </dialog>
 
   <footer>BELATRIX — RPG de mesa virtual em 3D. Modelos 3D dos pacotes KayKit (licença CC0).</footer>
 </div>
+<script>
+  // Galeria: amplia a imagem num <dialog> (Esc fecha; setas trocam de imagem).
+  (function () {
+    var dlg = document.getElementById("zoom"), img = document.getElementById("zoom-img"), cap = document.getElementById("zoom-cap");
+    var btns = Array.prototype.slice.call(document.querySelectorAll(".shot button")), cur = 0, opener = null;
+    if (!dlg || !dlg.showModal) return;
+    function show(i) {
+      cur = (i + btns.length) % btns.length;
+      var b = btns[cur];
+      img.src = b.getAttribute("data-src"); img.alt = b.getAttribute("data-alt");
+      cap.textContent = b.parentNode.querySelector("figcaption b").textContent;
+    }
+    btns.forEach(function (b, i) { b.addEventListener("click", function () { opener = b; show(i); dlg.showModal(); }); });
+    document.getElementById("zoom-close").addEventListener("click", function () { dlg.close(); });
+    document.getElementById("zoom-prev").addEventListener("click", function () { show(cur - 1); });
+    document.getElementById("zoom-next").addEventListener("click", function () { show(cur + 1); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+    dlg.addEventListener("close", function () { if (opener) opener.focus(); });
+  })();
+</script>
 <script>
   // Mostra a versão mais recente publicada (só informativo; a página funciona sem isso).
   fetch("https://api.github.com/repos/MarcioSchuenk/belatrix/releases/latest")
